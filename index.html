@@ -5,6 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student Expense Manager</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    :root {
+      --bg-pastel: #fdfaf6;
+      --card-bg: #ffffff;
+      --header-bg: #e2ece9;
+      --primary-pastel: #a2d2ff;
+      --primary-hover: #8ecae6;
+      --accent-lavender: #e2d9f3;
+      --accent-mint: #d8f3dc;
+      --accent-peach: #ffddd2;
+      --accent-sky: #caf0f8;
+      --text-main: #4a4e69;
+      --text-muted: #8d99ae;
+      --border-soft: #eae4e9;
+    }
+
+    body {
+      background-color: var(--bg-pastel) !important;
+      color: var(--text-main) !important;
+    }
+
+    .topbar {
+      background-color: var(--header-bg) !important;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .tag {
+      background-color: var(--accent-lavender) !important;
+      color: #5e548e !important;
+    }
+
+    .card {
+      background-color: var(--card-bg) !important;
+      border: 1px solid var(--border-soft) !important;
+      box-shadow: 0 4px 12px rgba(74, 78, 105, 0.04) !important;
+    }
+
+    /* Individual Pastel Tints for Stat Cards */
+    .stat-mint { background-color: var(--accent-mint) !important; }
+    .stat-sky { background-color: var(--accent-sky) !important; }
+    .stat-lavender { background-color: var(--accent-lavender) !important; }
+    .stat-peach { background-color: var(--accent-peach) !important; }
+
+    .btn {
+      background-color: var(--primary-pastel) !important;
+      color: #2b2d42 !important;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover) !important;
+    }
+
+    .bar {
+      background-color: #f0efeb !important;
+    }
+
+    .bar-fill {
+      background: linear-gradient(90deg, #bdb2ff, #a0c4ff) !important;
+    }
+
+    .pill {
+      background-color: var(--accent-peach) !important;
+      color: #6d597a !important;
+    }
+
+    .flash.success {
+      background-color: var(--accent-mint) !important;
+      color: #2d6a4f !important;
+    }
+
+    .flash.error, .flash.danger {
+      background-color: #ffccd5 !important;
+      color: #800f2f !important;
+    }
+
+    input, select {
+      background-color: #fcfcfc !important;
+      border: 1px solid var(--border-soft) !important;
+      color: var(--text-main) !important;
+    }
+
+    .icon-btn {
+      color: #e5989b !important;
+    }
+
+    .footer {
+      color: var(--text-muted) !important;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -22,10 +112,10 @@
     {% endwith %}
 
     <section class="stats">
-      <div class="card stat"><span>Total spent</span><strong>₹{{ '%.2f'|format(summary.total) }}</strong></div>
-      <div class="card stat"><span>This month</span><strong>₹{{ '%.2f'|format(summary.this_month) }}</strong></div>
-      <div class="card stat"><span>Expenses logged</span><strong>{{ summary.count }}</strong></div>
-      <div class="card stat"><span>Top category</span><strong>{{ summary.top_category }}</strong></div>
+      <div class="card stat stat-mint"><span>Total spent</span><strong>₹{{ '%.2f'|format(summary.total) }}</strong></div>
+      <div class="card stat stat-sky"><span>This month</span><strong>₹{{ '%.2f'|format(summary.this_month) }}</strong></div>
+      <div class="card stat stat-lavender"><span>Expenses logged</span><strong>{{ summary.count }}</strong></div>
+      <div class="card stat stat-peach"><span>Top category</span><strong>{{ summary.top_category }}</strong></div>
     </section>
 
     <div class="grid">
@@ -82,27 +172,30 @@
           </select>
         </form>
       </div>
+
       {% if expenses %}
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Title</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
-          <tbody>
-          {% for e in expenses %}
-            <tr>
-              <td>{{ e.spent_on }}</td>
-              <td>{{ e.title }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</td>
-              <td><span class="pill">{{ e.category }}</span></td>
-              <td class="num">₹{{ '%.2f'|format(e.amount) }}</td>
-              <td>
-                <form method="post" action="{{ url_for('delete', expense_id=e.id) }}">
-                  <button class="icon-btn" title="Delete" aria-label="Delete">✕</button>
-                </form>
-              </td>
-            </tr>
-          {% endfor %}
-          </tbody>
-        </table>
-      </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Title</th><th>Category</th><th class="num">Amount</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for e in expenses %}
+                <tr>
+                  <td>{{ e.spent_on }}</td>
+                  <td>{{ e.title }}{% if e.note %}<small>{{ e.note }}</small>{% endif %}</td>
+                  <td><span class="pill">{{ e.category }}</span></td>
+                  <td class="num">₹{{ '%.2f'|format(e.amount) }}</td>
+                  <td>
+                    <form method="post" action="{{ url_for('delete', expense_id=e.id) }}">
+                      <button class="icon-btn" title="Delete" aria-label="Delete">✕</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       {% else %}
         <p class="muted">Nothing here yet.</p>
       {% endif %}
